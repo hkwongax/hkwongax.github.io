@@ -1,21 +1,21 @@
 const topics = {
   network: {
-    description: 'Built a user-space TCP protocol and chunked-streaming HTTP server in C/C++ — from raw sockets to congestion control and route handling.',
+    description: 'Built a multi-threaded user-space TCP Reno transport over UDP and an HTTP/1.1 streaming server in C/C++ — with NGINX stream routing and Vagrant testing.',
     label: 'Explore FoggyTCP',
     href: '#work'
   },
   code: {
-    description: 'Writing C, C++, Python, and MATLAB to understand systems where packets, signals, and hardware interfaces meet.',
-    label: 'See open-source work',
-    href: '#open-source'
+    description: 'Writing C, C++, Python, and MATLAB across POSIX sockets, pthreads, embedded Arduino state machines, and DSP filter design.',
+    label: 'Explore C/C++ work',
+    href: '#work'
   },
   linux: {
-    description: 'Building reproducible Linux environments with Git, Vagrant, and VirtualBox to debug packet loss and congestion deterministically.',
+    description: 'Configured an NGINX stream UDP reverse proxy and reproducible Vagrant/VirtualBox Linux testbeds to verify packet loss, reordering, and throughput.',
     label: 'See how I test',
     href: '#work'
   },
   hardware: {
-    description: 'Built an autonomous Arduino Nano line-tracking robot car with optical sensors and calibrated PWM motor control — passed in ~20s on the first take.',
+    description: 'Wired a 3S Li-Po / LM7805 dual-rail power bus, L293D + 74HC14 H-bridge driver, and LM393 IR sensors on an Arduino Nano — cleared all 17 tasks in ~20s on the first take.',
     label: 'Explore robot car',
     href: '#hardware-work'
   },
@@ -25,7 +25,7 @@ const topics = {
     href: '#open-source'
   },
   tcp: {
-    description: 'Implemented sliding windows, fast retransmission, congestion control, HTTP route registration, and chunked streaming over user-space TCP.',
+    description: 'Implemented TCP Reno (slow start, congestion avoidance, 3-dup-ACK fast recovery), 64-slot receive reassembly, HTTP/1.1 keep-alive, and chunked streaming.',
     label: 'Explore FoggyTCP',
     href: '#work'
   }
@@ -41,13 +41,13 @@ const places = {
   robot: {
     name: 'Robot Car',
     role: 'Hardware & Embedded Project · Fall 2025',
-    description: 'Arduino Nano autonomous line-tracking vehicle with optical sensors and differential PWM control; cleared all 17 tasks in ~20s on the first take.',
+    description: 'Built dual-rail 3S Li-Po / LM7805 power, L293D + 74HC14 motor drive, and LM393 IR sensing on Arduino Nano; cleared all 17 tasks in ~20s in one take.',
     href: '#hardware-work'
   },
   tcp: {
     name: 'FoggyTCP & FoggyHTTP',
     role: 'Systems & Networking Project · Fall 2026',
-    description: 'Built a user-space TCP protocol and chunked-streaming HTTP server in C/C++ with sliding windows, loss recovery, and congestion control.',
+    description: 'Built a multi-threaded user-space TCP Reno stack over UDP, an ~1,300-LOC HTTP/1.1 streaming server, and NGINX stream UDP routing in C/C++.',
     href: '#work'
   },
   kinto: {

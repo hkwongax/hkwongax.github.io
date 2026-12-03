@@ -21,9 +21,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261203">
+  <link rel="stylesheet" href="style.css?v=20261203c">
   <script>document.documentElement.classList.replace('no-js', 'js')</script>
-  <script src="script.js?v=20261203b" defer></script>
+  <script src="script.js?v=20261203c" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -50,10 +50,10 @@
             Curriculum vitae <span class="nav-cv-caret" aria-hidden="true">▾</span>
           </button>
           <div class="cv-dropdown" id="cv-dropdown" role="menu" hidden>
-            <a role="menuitem" href="Wong_Hok_Kan_CV_Software_Networking.pdf" target="_blank" rel="noopener">
+            <a role="menuitem" href="Wong_Hok_Kan_CV_Software_Networking.pdf?v=20261203" target="_blank" rel="noopener">
               <span>Software &amp; Networking</span><span aria-hidden="true">↗</span>
             </a>
-            <a role="menuitem" href="Wong_Hok_Kan_CV_Hardware_Embedded.pdf" target="_blank" rel="noopener">
+            <a role="menuitem" href="Wong_Hok_Kan_CV_Hardware_Embedded.pdf?v=20261203" target="_blank" rel="noopener">
               <span>Hardware &amp; Embedded</span><span aria-hidden="true">↗</span>
             </a>
           </div>
@@ -74,7 +74,7 @@
           <h1 id="hero-title">Engineering,<em>end to end.</em></h1>
           <div class="hero-annotation" aria-live="polite">
             <p class="focus-hint">Choose a focus pill to see what I’ve built</p>
-            <p class="hero-direction" id="topic-description">Built a user-space TCP protocol and chunked-streaming HTTP server in C/C++ — from raw sockets to congestion control and route handling.</p>
+            <p class="hero-direction" id="topic-description">Built a multi-threaded user-space TCP Reno transport over UDP and an HTTP/1.1 streaming server in C/C++ — with NGINX stream routing and Vagrant testing.</p>
             <a class="hero-direction-link" id="topic-link" href="#work">Explore FoggyTCP <span aria-hidden="true">↓</span></a>
           </div>
         </div>
@@ -138,10 +138,10 @@
           <div class="feature-copy">
             <span class="feature-wordmark">FoggyTCP &amp; FoggyHTTP · Systems &amp; Networking</span>
             <h2 id="work-title">Networks,<br>from first principles.</h2>
-            <p>Implemented a user-space TCP protocol and streaming HTTP stack in C/C++ — covering socket delay measurements, sliding windows, fast retransmission, congestion control, route registration, request/response parsing, and chunked transfer streaming (<code>foggy-http</code> / <code>foggy-llama</code>).</p>
-            <p>Tested and debugged inside an isolated Vagrant/VirtualBox Linux environment to reproduce packet loss, reordering, and congestion deterministically.</p>
+            <p>Implemented a multi-threaded user-space TCP Reno transport over UDP (<code>AF_INET</code>/<code>SOCK_DGRAM</code>) in C/C++ — covering <code>pthread</code> synchronization, 64-slot out-of-order receive reassembly, dynamic advertised-window flow control, slow start, congestion avoidance, and 3-duplicate-ACK fast recovery.</p>
+            <p>Engineered an ~1,300-LOC HTTP/1.0–1.1 client and server (<code>foggy-http</code> / <code>foggy-llama</code>) supporting persistent <code>keep-alive</code>, <code>Transfer-Encoding: chunked</code> streaming, and <code>/health</code>, <code>/v1/models</code>, and <code>/v1/chat/completions</code> routes, paired with an NGINX <code>stream</code> UDP reverse proxy and Vagrant/VirtualBox testbeds.</p>
             <div class="work-tags">
-              <span>C / C++</span><span>USER-SPACE TCP</span><span>HTTP STREAMING</span><span>LINUX</span><span>VAGRANT</span>
+              <span>C / C++</span><span>TCP RENO</span><span>PTHREADS</span><span>HTTP/1.1 STREAMING</span><span>NGINX STREAM</span><span>VAGRANT</span>
             </div>
             <div class="feature-actions">
               <a class="button light" href="https://github.com/hkwongax" target="_blank" rel="noopener">GitHub profile <span aria-hidden="true">↗</span></a>
@@ -151,14 +151,14 @@
             <div class="terminal-bar"><span></span><span></span><span></span><b>foggy-stack</b></div>
             <div class="terminal-body">
               <p><span>$</span> vagrant up &amp;&amp; make</p>
-              <p><span>›</span> sockets: delay &amp; throughput benchmarks ok</p>
-              <p><span>›</span> tcp: sliding window &amp; loss recovery ok</p>
-              <p><span>›</span> http: route parsing &amp; chunked stream ok</p>
+              <p><span>›</span> tcp: reno slow start &amp; 3-dup-ack recovery ok</p>
+              <p><span>›</span> http: keep-alive &amp; chunked stream ok</p>
+              <p><span>›</span> nginx: udp stream path routing ok</p>
               <div class="packet-diagram" aria-hidden="true">
-                <span class="packet-node">SYN</span><i></i><span class="packet-node">TCP</span><i></i><span class="packet-node">HTTP</span><i></i><span class="packet-node">STREAM</span>
+                <span class="packet-node">UDP</span><i></i><span class="packet-node">RENO</span><i></i><span class="packet-node">HTTP/1.1</span><i></i><span class="packet-node">STREAM</span>
               </div>
-              <p class="terminal-active"><span>●</span> user-space tcp + streaming http</p>
-              <p class="terminal-muted">retransmission · congestion · chunked transfer</p>
+              <p class="terminal-active"><span>●</span> user-space tcp reno + http/1.1 stream</p>
+              <p class="terminal-muted">pthreads · 64-slot reassembly · chunked transfer</p>
             </div>
           </div>
         </div>
@@ -167,19 +167,37 @@
           <div class="feature-copy">
             <span class="feature-wordmark">Autonomous Robot Car · Hardware &amp; Embedded</span>
             <h2>Hardware,<br>verified in one take.</h2>
-            <p>Designed, wired, and programmed an autonomous line-tracking robot car on an Arduino Nano and breadboard for the <em>Running in HKUST</em> track challenge. Integrated an optical bright-sensing array (front-bar trackers and a bumper sensor) with dual DC motors driven via calibrated differential PWM control.</p>
-            <p>Engineered deterministic state-machine logic to handle T/Y/+ junctions, a 360° turn, square loop, U-curve, 180° turn, S-curve, and white-wall reverse-and-stop — completing all 17 obstacle-course tasks in ~20 seconds on the first demo take.</p>
+            <p>Built and wired an autonomous line-tracking robot car on an Arduino Nano and breadboard for the <em>Running in HKUST</em> track challenge. Designed the dual-rail power bus (3S Li-Po 12V motor rail + LM7805 regulated 5V logic rail with 0.33 µF/0.1 µF decoupling), wired an L293D dual H-bridge with a 74HC14 Schmitt-trigger inverter for two 12V 200 RPM gear motors, and calibrated three LM393 IR transceiver modules (10 kΩ trimpots, verified on DSO).</p>
+            <p>Calibrated asymmetric motor speeds via differential PWM above the 100-PWM startup threshold and engineered deterministic C/C++ state-machine logic for T/Y/+ junctions, a 360° turn, square loop, U-curve, 180° turn, S-curve, and white-wall bumper reverse-and-stop — completing all 17 tasks in ~20 seconds (under the 30s limit) on the first demo take.</p>
             <div class="work-tags">
-              <span>ARDUINO NANO</span><span>PWM MOTOR CONTROL</span><span>OPTICAL SENSORS</span><span>CIRCUIT WIRING</span><span>ONE-TAKE PASS</span>
+              <span>ARDUINO NANO</span><span>L293D + 74HC14</span><span>LM7805 5V RAIL</span><span>LM393 IR SENSORS</span><span>PWM CONTROL</span><span>DSO VERIFIED</span>
             </div>
           </div>
           <figure class="feature-visual feature-visual-hw">
             <img class="feature-photo" src="robot-car.jpg" width="1303" height="844" loading="lazy" decoding="async" alt="Autonomous line-tracking robot car with Arduino Nano, breadboard, and front-bar optical sensors positioned on the white track line">
             <figcaption class="photo-caption">
-              <span>Arduino Nano · 12V PWM drive</span>
+              <span>Arduino Nano · L293D · LM7805</span>
               17/17 tasks · ~20s · 1 take
             </figcaption>
           </figure>
+        </div>
+
+        <div class="other-projects" id="lab-work">
+          <p class="small-label">SIGNAL &amp; CIRCUIT LABS</p>
+          <div class="project-link">
+            <span class="project-symbol" aria-hidden="true">∿</span>
+            <div>
+              <h3>DSP, Filtering &amp; DSB-SC Demodulation</h3>
+              <p>8th/16th-order Butterworth IIR filters (-53 to -122 dB stopband), 132.3 kHz dual-carrier DSB-SC demodulation, FFT aliasing verification, and 2D Laplacian kernels in MATLAB.</p>
+            </div>
+          </div>
+          <div class="project-link">
+            <span class="project-symbol" aria-hidden="true">⚡</span>
+            <div>
+              <h3>Analog &amp; Digital Circuit Characterization</h3>
+              <p>Bench-verified 1N4148 rectification (20 Vpp), 1N4734 Zener regulation (1–16V), LM7805 line regulation, PN2222A BJT curves, and PWM waveforms via DSO, Function Generator, and Multimeter.</p>
+            </div>
+          </div>
         </div>
 
       </div>
@@ -262,8 +280,8 @@
           <div class="profile-links">
             <a href="mailto:whokkan@gmail.com">Email <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/hkwongax" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-            <a href="Wong_Hok_Kan_CV_Software_Networking.pdf" target="_blank" rel="noopener">CV — Software &amp; Networking <span aria-hidden="true">↗</span></a>
-            <a href="Wong_Hok_Kan_CV_Hardware_Embedded.pdf" target="_blank" rel="noopener">CV — Hardware &amp; Embedded <span aria-hidden="true">↗</span></a>
+            <a href="Wong_Hok_Kan_CV_Software_Networking.pdf?v=20261203" target="_blank" rel="noopener">CV — Software &amp; Networking <span aria-hidden="true">↗</span></a>
+            <a href="Wong_Hok_Kan_CV_Hardware_Embedded.pdf?v=20261203" target="_blank" rel="noopener">CV — Hardware &amp; Embedded <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
@@ -294,8 +312,8 @@
     <div>
       <a href="#top">Back to top ↑</a>
       <a href="https://github.com/hkwongax" target="_blank" rel="noopener">GitHub</a>
-      <a href="Wong_Hok_Kan_CV_Software_Networking.pdf" target="_blank" rel="noopener">CV (SWE)</a>
-      <a href="Wong_Hok_Kan_CV_Hardware_Embedded.pdf" target="_blank" rel="noopener">CV (Hardware)</a>
+      <a href="Wong_Hok_Kan_CV_Software_Networking.pdf?v=20261203" target="_blank" rel="noopener">CV (SWE)</a>
+      <a href="Wong_Hok_Kan_CV_Hardware_Embedded.pdf?v=20261203" target="_blank" rel="noopener">CV (Hardware)</a>
     </div>
     <small>© 2026 Wong Hok Kan</small>
   </footer>
