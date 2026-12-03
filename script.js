@@ -38,17 +38,17 @@ const places = {
     description: 'Coursework spanning Computer Networks, Signals & Systems, and analog/digital circuit labs.',
     href: '#about'
   },
-  tcp: {
-    name: 'FoggyTCP & FoggyHTTP',
-    role: 'Systems & Networking Project · Fall 2026',
-    description: 'Built a user-space TCP protocol and chunked-streaming HTTP server in C/C++ with sliding windows, loss recovery, and congestion control.',
-    href: '#work'
-  },
   robot: {
     name: 'Robot Car',
     role: 'Hardware & Embedded Project · Fall 2025',
     description: 'Arduino Nano autonomous line-tracking vehicle with optical sensors and differential PWM control; cleared all 17 tasks in ~20s on the first take.',
     href: '#hardware-work'
+  },
+  tcp: {
+    name: 'FoggyTCP & FoggyHTTP',
+    role: 'Systems & Networking Project · Fall 2026',
+    description: 'Built a user-space TCP protocol and chunked-streaming HTTP server in C/C++ with sliding windows, loss recovery, and congestion control.',
+    href: '#work'
   },
   kinto: {
     name: 'Kinto',
@@ -71,17 +71,64 @@ const places = {
 };
 
 const menuButton = document.querySelector('.menu-toggle');
+const menuLabel = document.querySelector('.menu-toggle-label');
+const menuIcon = document.querySelector('.menu-toggle-icon');
 const nav = document.querySelector('#site-nav');
+const cvMenu = document.querySelector('.nav-cv-menu');
+const cvButton = document.querySelector('.nav-cv');
+const cvDropdown = document.querySelector('#cv-dropdown');
+
+const setCvOpen = (open) => {
+  if (!cvButton || !cvDropdown) return;
+  cvButton.setAttribute('aria-expanded', String(open));
+  cvDropdown.hidden = !open;
+};
+
+const setMenuOpen = (open) => {
+  if (!nav || !menuButton) return;
+  nav.classList.toggle('open', open);
+  menuButton.setAttribute('aria-expanded', String(open));
+  if (menuLabel) menuLabel.textContent = open ? 'Close' : 'Menu';
+  if (menuIcon) menuIcon.textContent = open ? '×' : '+';
+  if (!open) setCvOpen(false);
+};
 
 menuButton?.addEventListener('click', () => {
-  const open = nav.classList.toggle('open');
-  menuButton.setAttribute('aria-expanded', String(open));
+  const open = !nav.classList.contains('open');
+  setMenuOpen(open);
+});
+
+cvButton?.addEventListener('click', (event) => {
+  event.stopPropagation();
+  const open = cvButton.getAttribute('aria-expanded') !== 'true';
+  setCvOpen(open);
+});
+
+document.addEventListener('click', (event) => {
+  if (cvMenu && !cvMenu.contains(event.target)) {
+    setCvOpen(false);
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  const cvOpen = cvButton?.getAttribute('aria-expanded') === 'true';
+  if (cvOpen) {
+    const focusInsideDropdown = cvDropdown?.contains(document.activeElement);
+    setCvOpen(false);
+    if (focusInsideDropdown) cvButton?.focus();
+    return;
+  }
+  if (nav?.classList.contains('open')) {
+    setMenuOpen(false);
+    menuButton?.focus();
+  }
 });
 
 nav?.addEventListener('click', (event) => {
   if (event.target.closest('a')) {
-    nav.classList.remove('open');
-    menuButton?.setAttribute('aria-expanded', 'false');
+    setMenuOpen(false);
+    setCvOpen(false);
   }
 });
 
@@ -99,7 +146,7 @@ topicButtons.forEach((button) => {
       item.setAttribute('aria-pressed', String(active));
     });
     topicDescription.textContent = topic.description;
-    topicLink.innerHTML = `${topic.label} <span aria-hidden="true">↗</span>`;
+    topicLink.innerHTML = `${topic.label} <span aria-hidden="true">↓</span>`;
     topicLink.href = topic.href;
   });
 });
@@ -156,4 +203,52 @@ motionButton?.addEventListener('click', () => {
   motionButton.setAttribute('aria-pressed', String(!paused));
   motionButton.setAttribute('aria-label', paused ? 'Resume background ideas' : 'Pause background ideas');
   motionLabel.textContent = paused ? 'Motion off' : 'Motion on';
+});
+
+const copyEmailButton = document.querySelector('.copy-email');
+const copyEmailLabel = document.querySelector('.copy-email-label');
+const copyEmailStatus = document.querySelector('#copy-email-status');
+let copyEmailTimer;
+
+const copyText = async (text) => {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fallback to execCommand below when clipboard API is unavailable or denied.
+    }
+  }
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  textarea.select();
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } finally {
+    textarea.remove();
+  }
+  return ok;
+};
+
+copyEmailButton?.addEventListener('click', async () => {
+  const email = copyEmailButton.dataset.email;
+  if (!email) return;
+  const copied = await copyText(email);
+  if (!copied) {
+    if (copyEmailStatus) copyEmailStatus.textContent = `Could not copy automatically. Email: ${email}`;
+    return;
+  }
+  clearTimeout(copyEmailTimer);
+  copyEmailButton.classList.add('copied');
+  if (copyEmailLabel) copyEmailLabel.textContent = 'Copied!';
+  if (copyEmailStatus) copyEmailStatus.textContent = 'Email address copied to clipboard.';
+  copyEmailTimer = setTimeout(() => {
+    copyEmailButton.classList.remove('copied');
+    if (copyEmailLabel) copyEmailLabel.textContent = 'Copy email';
+  }, 2000);
 });
