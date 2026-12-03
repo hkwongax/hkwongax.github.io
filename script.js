@@ -20,7 +20,7 @@ const topics = {
     href: '#hardware-work'
   },
   open: {
-    description: '5 merged pull requests across Activist.org, Kinto (Mozilla Services), and OffPDF covering security, PostgreSQL indexing, and AI licensing.',
+    description: '6 merged pull requests across The Odin Project, Activist.org, Kinto (Mozilla Services), and OffPDF covering security, PostgreSQL indexing, AI licensing, and curriculum docs.',
     label: 'Explore open source',
     href: '#open-source'
   },
