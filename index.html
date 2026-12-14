@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Wong Hok Kan is a third-year Electronic Engineering student at HKUST building networked systems in C++, embedded hardware on Arduino, and open-source software.">
-  <meta name="theme-color" content="#F4F6F8">
+  <meta name="theme-color" content="#F7F6F2">
   <meta property="og:title" content="Wong Hok Kan — Electronic Engineering &amp; Systems">
   <meta property="og:description" content="User-space TCP/HTTP in C++, autonomous embedded hardware, and merged open-source contributions. BEng Electronic Engineering at HKUST.">
   <meta property="og:type" content="website">
@@ -17,305 +17,508 @@
   <meta name="twitter:description" content="User-space TCP/HTTP in C++, autonomous embedded hardware, and merged open-source contributions. HKUST.">
   <meta name="twitter:image" content="https://hkwongax.github.io/og-image.png">
   <title>Wong Hok Kan — Electronic Engineering &amp; Systems</title>
-  <link rel="icon" href="favicon.svg?v=20261126" type="image/svg+xml">
+  <link rel="icon" href="favicon.svg?v=20261214" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261203c">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css?v=20261214">
   <script>document.documentElement.classList.replace('no-js', 'js')</script>
-  <script src="script.js?v=20261203c" defer></script>
+  <script src="script.js?v=20261214" defer></script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="#top" aria-label="Wong Hok Kan home">
-        <span class="brand-dot" aria-hidden="true"></span>
-        WONG HOK KAN
-        <span class="brand-cn" lang="zh-Hant">黃學勤</span>
+  <header class="mobile-header">
+    <div class="mobile-header-inner">
+      <a class="brand-compact" href="#top" aria-label="Wong Hok Kan home">
+        <span class="brand-mark" aria-hidden="true">WHK</span>
+        <span class="brand-name">WONG HOK KAN</span>
       </a>
-      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
-        <span class="menu-toggle-label">Menu</span> <span class="menu-toggle-icon" aria-hidden="true">+</span>
+      <button class="menu-toggle" type="button" aria-controls="mobile-nav" aria-expanded="false">
+        <span class="menu-toggle-label">Menu</span>
+        <span class="menu-toggle-icon" aria-hidden="true">+</span>
       </button>
-      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a href="#focus">Focus</a>
-        <a href="#journey">Journey</a>
-        <a href="#work">Work</a>
-        <a href="#open-source">Open source</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-        <div class="nav-cv-menu">
-          <button class="nav-cv" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="cv-dropdown">
-            Curriculum vitae <span class="nav-cv-caret" aria-hidden="true">▾</span>
-          </button>
-          <div class="cv-dropdown" id="cv-dropdown" role="menu" hidden>
-            <a role="menuitem" href="Wong_Hok_Kan_CV_Software_Networking.pdf?v=20261203" target="_blank" rel="noopener">
-              <span>Software &amp; Networking</span><span aria-hidden="true">↗</span>
-            </a>
-            <a role="menuitem" href="Wong_Hok_Kan_CV_Hardware_Embedded.pdf?v=20261203" target="_blank" rel="noopener">
-              <span>Hardware &amp; Embedded</span><span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-      </nav>
     </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <a href="#overview"><span class="nav-num">01</span> Overview</a>
+      <a href="#projects"><span class="nav-num">02</span> Engineering Projects</a>
+      <a href="#labs"><span class="nav-num">03</span> Signal &amp; Circuit Labs</a>
+      <a href="#open-source"><span class="nav-num">04</span> Open Source</a>
+      <a href="#timeline"><span class="nav-num">05</span> Timeline &amp; About</a>
+      <a href="#contact"><span class="nav-num">06</span> Contact</a>
+      <div class="mobile-cv-group">
+        <span class="mobile-cv-heading">CURRICULUM VITAE</span>
+        <a href="Wong_Hok_Kan_CV_Software_Networking.pdf?v=20261203" target="_blank" rel="noopener">
+          <span>Software &amp; Networking CV</span><span aria-hidden="true">↗</span>
+        </a>
+        <a href="Wong_Hok_Kan_CV_Hardware_Embedded.pdf?v=20261203" target="_blank" rel="noopener">
+          <span>Hardware &amp; Embedded CV</span><span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </nav>
   </header>
 
-  <main id="main">
-    <section class="hero wrap" id="top" aria-labelledby="hero-title">
-      <div class="hero-kicker">
-        <p class="eyebrow">WONG HOK KAN / ELECTRONIC ENGINEERING &amp; SYSTEMS</p>
-        <span class="hero-coordinate">HONG KONG · LEARNING BY BUILDING</span>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Site index and curriculum vitae">
+      <div class="sidebar-top">
+        <a class="sidebar-brand" href="#top">
+          <span class="mono-tag">WHK · HKUST ECE</span>
+          <strong class="sidebar-name">Wong Hok Kan</strong>
+          <span class="sidebar-cn" lang="zh-Hant">黃學勤</span>
+        </a>
+        <p class="sidebar-role">BEng Electronic Engineering<br>Year 3</p>
+        <p class="status-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          Open to internships · Hong Kong
+        </p>
       </div>
 
-      <div class="idea-field" id="focus" data-topic="network">
-        <div class="hero-statement">
-          <h1 id="hero-title">Engineering,<em>end to end.</em></h1>
-          <div class="hero-annotation" aria-live="polite">
-            <p class="focus-hint">Choose a focus pill to see what I’ve built</p>
-            <p class="hero-direction" id="topic-description">Built a multi-threaded user-space TCP Reno transport over UDP and an HTTP/1.1 streaming server in C/C++ — with NGINX stream routing and Vagrant testing.</p>
-            <a class="hero-direction-link" id="topic-link" href="#work">Explore FoggyTCP <span aria-hidden="true">↓</span></a>
-          </div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a href="#overview" aria-current="location"><span class="nav-num">01</span><span>Overview</span></a>
+        <a href="#projects"><span class="nav-num">02</span><span>Projects</span></a>
+        <a href="#labs"><span class="nav-num">03</span><span>Labs</span></a>
+        <a href="#open-source"><span class="nav-num">04</span><span>Open Source</span></a>
+        <a href="#timeline"><span class="nav-num">05</span><span>Timeline &amp; About</span></a>
+        <a href="#contact"><span class="nav-num">06</span><span>Contact</span></a>
+      </nav>
+
+      <div class="sidebar-cv">
+        <p class="sidebar-label">CURRICULUM VITAE</p>
+        <a class="cv-link" href="Wong_Hok_Kan_CV_Software_Networking.pdf?v=20261203" target="_blank" rel="noopener">
+          <span>Software &amp; Networking</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="cv-link" href="Wong_Hok_Kan_CV_Hardware_Embedded.pdf?v=20261203" target="_blank" rel="noopener">
+          <span>Hardware &amp; Embedded</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="sidebar-foot">
+        <a href="https://github.com/hkwongax" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="#contact">Email <span aria-hidden="true">↓</span></a>
+      </div>
+    </aside>
+
+    <main id="main" class="content">
+      <section class="hero section-block" id="overview" aria-labelledby="hero-title">
+        <div class="datum-bar">
+          <span class="eyebrow">01 / OVERVIEW</span>
+          <span class="mono-meta">HONG KONG · LEARNING BY BUILDING</span>
         </div>
 
-        <button class="floating-word word-network active" type="button" data-topic="network" aria-pressed="true"><span aria-hidden="true">↗</span> Networked systems</button>
-        <button class="floating-word word-code" type="button" data-topic="code" aria-pressed="false"><span aria-hidden="true">✳</span> C / C++</button>
-        <button class="floating-word word-linux" type="button" data-topic="linux" aria-pressed="false"><span aria-hidden="true">⌁</span> Linux tooling</button>
-        <button class="floating-word word-hardware" type="button" data-topic="hardware" aria-pressed="false"><span aria-hidden="true">◎</span> Embedded hardware</button>
-        <button class="floating-word word-open" type="button" data-topic="open" aria-pressed="false"><span aria-hidden="true">+</span> Open source</button>
-        <button class="floating-word word-tcp" type="button" data-topic="tcp" aria-pressed="false"><span aria-hidden="true">↔</span> TCP / HTTP</button>
-      </div>
+        <h1 id="hero-title">Engineering systems from packets to silicon.</h1>
+        <p class="hero-lead">
+          Hi, I’m Hok Kan — a third-year Electronic Engineering student at <a class="inline-link" href="https://hkust.edu.hk/" target="_blank" rel="noopener">HKUST</a> building networked systems in C/C++, embedded hardware on Arduino, and upstream open-source software.
+        </p>
 
-      <div class="hero-bottom">
-        <div class="hero-introduction">
-          <div class="monogram" aria-hidden="true">WHK</div>
-          <div>
-            <p>Hi, I’m Hok Kan. I build reliable systems across software, networks, and physical hardware.</p>
-            <p class="hero-context">Year 3 at <a href="https://hkust.edu.hk/" target="_blank" rel="noopener">HKUST</a> · <a href="#work">FoggyTCP &amp; Robot Car</a> · <a href="#open-source">6 merged open-source PRs</a></p>
+        <div class="spec-panel">
+          <div class="spec-tabs" role="tablist" aria-label="Engineering focus areas">
+            <button class="spec-tab active" type="button" role="tab" aria-selected="true" data-topic="network">Networking &amp; C++</button>
+            <button class="spec-tab" type="button" role="tab" aria-selected="false" data-topic="hardware">Embedded Hardware</button>
+            <button class="spec-tab" type="button" role="tab" aria-selected="false" data-topic="labs">Signal &amp; Circuit Labs</button>
+            <button class="spec-tab" type="button" role="tab" aria-selected="false" data-topic="open">Open Source</button>
           </div>
-        </div>
-      </div>
-      <div class="hero-tools">
-        <p>Ambient focus motion</p>
-        <button class="motion-toggle" type="button" aria-label="Pause background ideas" aria-pressed="true">
-          <span class="motion-dot" aria-hidden="true"></span>
-          <span class="motion-label">Motion on</span>
-        </button>
-      </div>
-    </section>
 
-    <section class="journey wrap" id="journey" aria-labelledby="journey-title">
-      <div class="rail-heading">
-        <h2 id="journey-title">A few stops along the way.</h2>
-        <span>SELECT A STOP TO EXPLORE <span aria-hidden="true">↘</span></span>
-      </div>
-      <div class="affiliation-list" aria-label="Education and engineering work">
-        <button class="affiliation active" type="button" data-place="hkust" aria-pressed="true"><strong>HKUST</strong><span>2024–2028</span></button>
-        <button class="affiliation" type="button" data-place="robot" aria-pressed="false"><strong>Robot Car</strong><span>2025</span></button>
-        <button class="affiliation" type="button" data-place="tcp" aria-pressed="false"><strong>FoggyTCP</strong><span>2026</span></button>
-        <button class="affiliation" type="button" data-place="kinto" aria-pressed="false"><strong>Kinto</strong><span>2026</span></button>
-        <button class="affiliation" type="button" data-place="offpdf" aria-pressed="false"><strong>OffPDF</strong><span>2026</span></button>
-        <button class="affiliation" type="button" data-place="activist" aria-pressed="false"><strong>Activist</strong><span>2026</span></button>
-      </div>
-      <div class="journey-detail" aria-live="polite" aria-atomic="true">
-        <span class="detail-marker" aria-hidden="true">↳</span>
-        <strong id="place-name">HKUST</strong>
-        <span id="place-role">BEng Electronic Engineering · 2024–2028</span>
-        <p id="place-description">Coursework spanning Computer Networks, Signals &amp; Systems, and analog/digital circuit labs.</p>
-        <a href="#about">More about me <span aria-hidden="true">↓</span></a>
-      </div>
-    </section>
-
-    <section class="building section-pad" id="work" aria-labelledby="work-title">
-      <div class="wrap">
-        <div class="section-heading">
-          <p class="eyebrow">01 / ENGINEERING WORK</p>
-          <p>Systems built from first principles — in software and hardware.</p>
-        </div>
-
-        <div class="feature">
-          <div class="feature-copy">
-            <span class="feature-wordmark">FoggyTCP &amp; FoggyHTTP · Systems &amp; Networking</span>
-            <h2 id="work-title">Networks,<br>from first principles.</h2>
-            <p>Implemented a multi-threaded user-space TCP Reno transport over UDP (<code>AF_INET</code>/<code>SOCK_DGRAM</code>) in C/C++ — covering <code>pthread</code> synchronization, 64-slot out-of-order receive reassembly, dynamic advertised-window flow control, slow start, congestion avoidance, and 3-duplicate-ACK fast recovery.</p>
-            <p>Engineered an ~1,300-LOC HTTP/1.0–1.1 client and server (<code>foggy-http</code> / <code>foggy-llama</code>) supporting persistent <code>keep-alive</code>, <code>Transfer-Encoding: chunked</code> streaming, and <code>/health</code>, <code>/v1/models</code>, and <code>/v1/chat/completions</code> routes, paired with an NGINX <code>stream</code> UDP reverse proxy and Vagrant/VirtualBox testbeds.</p>
-            <div class="work-tags">
-              <span>C / C++</span><span>TCP RENO</span><span>PTHREADS</span><span>HTTP/1.1 STREAMING</span><span>NGINX STREAM</span><span>VAGRANT</span>
-            </div>
-            <div class="feature-actions">
-              <a class="button light" href="https://github.com/hkwongax" target="_blank" rel="noopener">GitHub profile <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <div class="feature-visual" aria-label="Abstract FoggyTCP and FoggyHTTP development environment">
-            <div class="terminal-bar"><span></span><span></span><span></span><b>foggy-stack</b></div>
-            <div class="terminal-body">
-              <p><span>$</span> vagrant up &amp;&amp; make</p>
-              <p><span>›</span> tcp: reno slow start &amp; 3-dup-ack recovery ok</p>
-              <p><span>›</span> http: keep-alive &amp; chunked stream ok</p>
-              <p><span>›</span> nginx: udp stream path routing ok</p>
-              <div class="packet-diagram" aria-hidden="true">
-                <span class="packet-node">UDP</span><i></i><span class="packet-node">RENO</span><i></i><span class="packet-node">HTTP/1.1</span><i></i><span class="packet-node">STREAM</span>
+          <div class="spec-readout" role="tabpanel" aria-live="polite">
+            <dl class="spec-grid">
+              <div class="spec-cell">
+                <dt>FOCUS</dt>
+                <dd id="spec-focus">User-Space TCP Reno &amp; HTTP/1.1 Streaming</dd>
               </div>
-              <p class="terminal-active"><span>●</span> user-space tcp reno + http/1.1 stream</p>
-              <p class="terminal-muted">pthreads · 64-slot reassembly · chunked transfer</p>
+              <div class="spec-cell">
+                <dt>STACK</dt>
+                <dd id="spec-stack">C / C++, POSIX Sockets, pthreads, NGINX Stream, Vagrant</dd>
+              </div>
+              <div class="spec-cell">
+                <dt>HIGHLIGHT</dt>
+                <dd id="spec-highlight">64-slot receive reassembly, fast recovery, chunked streaming</dd>
+              </div>
+              <div class="spec-cell">
+                <dt>VERIFICATION</dt>
+                <dd id="spec-verification">Isolated Vagrant/VirtualBox loss &amp; reordering testbed</dd>
+              </div>
+            </dl>
+            <div class="spec-footer">
+              <p id="topic-description">Built a multi-threaded user-space TCP Reno transport over UDP and an HTTP/1.1 streaming server in C/C++ — with NGINX stream routing and Vagrant testing.</p>
+              <a class="spec-cta" id="topic-link" href="#work">Jump to FoggyTCP <span aria-hidden="true">↓</span></a>
             </div>
           </div>
         </div>
 
-        <div class="feature feature-secondary" id="hardware-work">
-          <div class="feature-copy">
-            <span class="feature-wordmark">Autonomous Robot Car · Hardware &amp; Embedded</span>
-            <h2>Hardware,<br>verified in one take.</h2>
-            <p>Built and wired an autonomous line-tracking robot car on an Arduino Nano and breadboard for the <em>Running in HKUST</em> track challenge. Designed the dual-rail power bus (3S Li-Po 12V motor rail + LM7805 regulated 5V logic rail with 0.33 µF/0.1 µF decoupling), wired an L293D dual H-bridge with a 74HC14 Schmitt-trigger inverter for two 12V 200 RPM gear motors, and calibrated three LM393 IR transceiver modules (10 kΩ trimpots, verified on DSO).</p>
-            <p>Calibrated asymmetric motor speeds via differential PWM above the 100-PWM startup threshold and engineered deterministic C/C++ state-machine logic for T/Y/+ junctions, a 360° turn, square loop, U-curve, 180° turn, S-curve, and white-wall bumper reverse-and-stop — completing all 17 tasks in ~20 seconds (under the 30s limit) on the first demo take.</p>
-            <div class="work-tags">
-              <span>ARDUINO NANO</span><span>L293D + 74HC14</span><span>LM7805 5V RAIL</span><span>LM393 IR SENSORS</span><span>PWM CONTROL</span><span>DSO VERIFIED</span>
-            </div>
+        <div class="metrics-strip" aria-label="Key engineering highlights">
+          <div class="metric-cell">
+            <span class="metric-value">HKUST ECE</span>
+            <span class="metric-label">BEng Year 3 · 2024–2028</span>
           </div>
-          <figure class="feature-visual feature-visual-hw">
-            <img class="feature-photo" src="robot-car.jpg" width="1303" height="844" loading="lazy" decoding="async" alt="Autonomous line-tracking robot car with Arduino Nano, breadboard, and front-bar optical sensors positioned on the white track line">
-            <figcaption class="photo-caption">
-              <span>Arduino Nano · L293D · LM7805</span>
-              17/17 tasks · ~20s · 1 take
-            </figcaption>
-          </figure>
+          <div class="metric-cell">
+            <span class="metric-value">~1,300 LOC</span>
+            <span class="metric-label">User-Space TCP Reno &amp; HTTP/1.1</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-value">17/17 · ~20s</span>
+            <span class="metric-label">Robot Car First-Take Pass</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-value">6 Merged</span>
+            <span class="metric-label">Upstream Open-Source PRs</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" id="projects" aria-labelledby="projects-title">
+        <div class="section-header" id="work">
+          <div>
+            <p class="eyebrow">02 / ENGINEERING PROJECTS</p>
+            <h2 id="projects-title">Systems built from first principles.</h2>
+          </div>
+          <p class="section-sub">Network protocols in C/C++ and autonomous hardware on the bench.</p>
         </div>
 
-        <div class="other-projects" id="lab-work">
-          <p class="small-label">SIGNAL &amp; CIRCUIT LABS</p>
-          <div class="project-link">
-            <span class="project-symbol" aria-hidden="true">∿</span>
-            <div>
+        <article class="project-sheet">
+          <div class="sheet-bar">
+            <span class="sheet-id">PRJ-01 · SYSTEMS &amp; NETWORKING</span>
+            <span class="sheet-date">FALL 2026</span>
+          </div>
+          <div class="sheet-grid">
+            <div class="sheet-copy">
+              <h3>FoggyTCP &amp; FoggyHTTP</h3>
+              <p>Implemented a multi-threaded user-space TCP Reno transport over UDP (<code>AF_INET</code>/<code>SOCK_DGRAM</code>) in C/C++ — covering <code>pthread</code> synchronization, 64-slot out-of-order receive reassembly, dynamic advertised-window flow control, slow start, congestion avoidance, and 3-duplicate-ACK fast recovery.</p>
+              <p>Engineered an ~1,300-LOC HTTP/1.0–1.1 client and server (<code>foggy-http</code> / <code>foggy-llama</code>) supporting persistent <code>keep-alive</code>, <code>Transfer-Encoding: chunked</code> streaming, and <code>/health</code>, <code>/v1/models</code>, and <code>/v1/chat/completions</code> routes, paired with an NGINX <code>stream</code> UDP reverse proxy and Vagrant/VirtualBox testbeds.</p>
+              <div class="tag-list">
+                <span>C / C++</span>
+                <span>TCP RENO</span>
+                <span>PTHREADS</span>
+                <span>HTTP/1.1 STREAMING</span>
+                <span>NGINX STREAM</span>
+                <span>VAGRANT</span>
+              </div>
+              <div class="sheet-actions">
+                <a class="btn-primary" href="https://github.com/hkwongax" target="_blank" rel="noopener">GitHub profile <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+
+            <div class="stack-console" aria-label="FoggyTCP and FoggyHTTP protocol stack diagram">
+              <div class="console-head">
+                <span class="console-title">FOGGY-STACK · PROTOCOL ARCHITECTURE</span>
+                <span class="console-badge">USER-SPACE</span>
+              </div>
+              <div class="stack-layers" aria-hidden="true">
+                <div class="stack-layer"><span>L4</span><strong>HTTP/1.1 &amp; LLM Routes</strong><small>keep-alive · chunked · /v1/chat/completions</small></div>
+                <div class="stack-layer"><span>L3</span><strong>TCP Reno Control</strong><small>slow start · AIMD · 3-dup-ACK fast recovery</small></div>
+                <div class="stack-layer"><span>L2</span><strong>64-Slot Reassembly</strong><small>pthread mutex/cond · flow window</small></div>
+                <div class="stack-layer"><span>L1</span><strong>UDP Socket + NGINX</strong><small>AF_INET/SOCK_DGRAM · stream reuseport</small></div>
+              </div>
+              <div class="console-log">
+                <p><span>$</span> vagrant up &amp;&amp; make</p>
+                <p class="log-ok"><span>✓</span> tcp: reno slow start &amp; loss recovery verified</p>
+                <p class="log-ok"><span>✓</span> http: persistent keep-alive &amp; chunked stream ok</p>
+                <p class="log-ok"><span>✓</span> nginx: udp stream regex routing ok</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-sheet" id="hardware-work">
+          <div class="sheet-bar">
+            <span class="sheet-id">PRJ-02 · HARDWARE &amp; EMBEDDED</span>
+            <span class="sheet-date">FALL 2025</span>
+          </div>
+          <div class="sheet-grid sheet-grid-hw">
+            <figure class="hw-figure">
+              <img class="hw-photo" src="robot-car.jpg" width="1303" height="844" loading="lazy" decoding="async" alt="Autonomous line-tracking robot car with Arduino Nano, breadboard, and front-bar optical sensors positioned on the white track line">
+              <figcaption class="hw-caption">
+                <span>FIG. 02 — ARDUINO NANO · L293D · LM7805</span>
+                <span>17/17 TASKS · ~20s · 1 TAKE</span>
+              </figcaption>
+            </figure>
+
+            <div class="sheet-copy">
+              <h3>Autonomous Line-Tracking Robot Car</h3>
+              <p>Built and wired an autonomous line-tracking robot car on an Arduino Nano and breadboard for the <em>Running in HKUST</em> track challenge. Designed the dual-rail power bus (3S Li-Po 12V motor rail + LM7805 regulated 5V logic rail with 0.33 µF/0.1 µF decoupling), wired an L293D dual H-bridge with a 74HC14 Schmitt-trigger inverter for two 12V 200 RPM gear motors, and calibrated three LM393 IR transceiver modules (10 kΩ trimpots, verified on DSO).</p>
+              <p>Calibrated asymmetric motor speeds via differential PWM above the 100-PWM startup threshold and engineered deterministic C/C++ state-machine logic for T/Y/+ junctions, a 360° turn, square loop, U-curve, 180° turn, S-curve, and white-wall bumper reverse-and-stop — completing all 17 tasks in ~20 seconds (under the 30s limit) on the first demo take.</p>
+
+              <dl class="hw-spec-table">
+                <div>
+                  <dt>POWER RAIL</dt>
+                  <dd>3S Li-Po (12V) → LM7805 (5V)</dd>
+                </div>
+                <div>
+                  <dt>MOTOR DRIVE</dt>
+                  <dd>L293D + 74HC14 · D9–D12 PWM/DIR</dd>
+                </div>
+                <div>
+                  <dt>IR SENSING</dt>
+                  <dd>3× LM393 Modules · A3–A5 · DSO Checked</dd>
+                </div>
+                <div>
+                  <dt>DEMO RESULT</dt>
+                  <dd>17/17 Tasks · ~20s · Single Take</dd>
+                </div>
+              </dl>
+
+              <div class="tag-list">
+                <span>ARDUINO NANO</span>
+                <span>L293D + 74HC14</span>
+                <span>LM7805 5V RAIL</span>
+                <span>LM393 IR SENSORS</span>
+                <span>PWM CONTROL</span>
+                <span>DSO VERIFIED</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="section-block" id="labs" aria-labelledby="labs-title">
+        <div class="section-header" id="lab-work">
+          <div>
+            <p class="eyebrow">03 / SIGNAL &amp; CIRCUIT LABS</p>
+            <h2 id="labs-title">Laboratory analysis &amp; bench verification.</h2>
+          </div>
+          <p class="section-sub">Coursework bridging continuous/discrete signal theory and physical circuit testing.</p>
+        </div>
+
+        <div class="labs-grid">
+          <article class="lab-card">
+            <div class="sheet-bar">
+              <span class="sheet-id">LAB-01 · SIGNAL PROCESSING</span>
+              <span class="sheet-date">FALL 2026</span>
+            </div>
+            <div class="lab-body">
               <h3>DSP, Filtering &amp; DSB-SC Demodulation</h3>
-              <p>8th/16th-order Butterworth IIR filters (-53 to -122 dB stopband), 132.3 kHz dual-carrier DSB-SC demodulation, FFT aliasing verification, and 2D Laplacian kernels in MATLAB.</p>
+              <p>Designed 8th-order Butterworth bandpass (4–16 kHz, -53 to -122 dB stopband attenuation) and 16th-order lowpass filters in MATLAB to isolate target tones and demodulate dual-carrier DSB-SC audio (20/34 kHz at 132.3 kHz sampling) back to baseband.</p>
+              <p>Implemented 2D Laplacian edge-detection and image-sharpening kernels (<code>convn</code>), 96 kHz discrete-time audio echo filtering, and Nyquist vs. aliasing FFT spectral verification.</p>
+              <div class="tag-list">
+                <span>MATLAB</span>
+                <span>BUTTERWORTH IIR</span>
+                <span>DSB-SC</span>
+                <span>FFT</span>
+                <span>2D CONVOLUTION</span>
+              </div>
             </div>
-          </div>
-          <div class="project-link">
-            <span class="project-symbol" aria-hidden="true">⚡</span>
-            <div>
+          </article>
+
+          <article class="lab-card">
+            <div class="sheet-bar">
+              <span class="sheet-id">LAB-02 · CIRCUIT BENCH</span>
+              <span class="sheet-date">FALL 2025</span>
+            </div>
+            <div class="lab-body">
               <h3>Analog &amp; Digital Circuit Characterization</h3>
-              <p>Bench-verified 1N4148 rectification (20 Vpp), 1N4734 Zener regulation (1–16V), LM7805 line regulation, PN2222A BJT curves, and PWM waveforms via DSO, Function Generator, and Multimeter.</p>
+              <p>Characterized 1N4148 half-wave diode rectification (20 Vpp sine wave), Arduino Nano D9/D11 PWM duty-cycle waveforms, and LM393 IR comparator switching edges using a Function Generator and Digital Storage Oscilloscope (DSO).</p>
+              <p>Measured 1N4734 Zener breakdown regulation (1–16V sweep), LM7805 line regulation (8–12V), and PN2222A NPN BJT inverter transfer curves (0–5V sweep) with a bench DC supply and multimeter.</p>
+              <div class="tag-list">
+                <span>DSO (OSCILLOSCOPE)</span>
+                <span>1N4148 / 1N4734</span>
+                <span>PN2222A BJT</span>
+                <span>LM7805</span>
+                <span>MULTIMETER</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block" id="open-source" aria-labelledby="open-source-title">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">04 / OPEN SOURCE</p>
+            <h2 id="open-source-title">Careful changes, merged upstream.</h2>
+          </div>
+          <a class="header-action" href="https://github.com/hkwongax" target="_blank" rel="noopener">All GitHub activity <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="pr-controls">
+          <div class="filters" role="group" aria-label="Filter open-source contributions">
+            <button class="filter active" type="button" data-filter="all" aria-pressed="true">All work</button>
+            <button class="filter" type="button" data-filter="security" aria-pressed="false">Security &amp; Dependencies</button>
+            <button class="filter" type="button" data-filter="documentation" aria-pressed="false">Docs &amp; Systems</button>
+          </div>
+          <span class="pr-count" aria-live="polite">6 merged pull requests</span>
+        </div>
+
+        <div class="pr-log">
+          <article class="pr-row" data-topics="documentation" data-prs="1">
+            <div class="pr-meta">
+              <span class="merged-pill">MERGED</span>
+              <span class="pr-date">NOV 2026</span>
+              <span class="pr-repo">TheOdinProject/curriculum</span>
+              <span class="pr-num">PR #31583</span>
+            </div>
+            <div class="pr-content">
+              <h3><a href="https://github.com/TheOdinProject/curriculum/pull/31583" target="_blank" rel="noopener">Streamlined Professional Networking lesson resources</a></h3>
+              <p>Consolidated the recommended networking guide into the assignment section and removed retired and duplicate links from the Additional resources list, closing <a class="inline-pr" href="https://github.com/TheOdinProject/curriculum/issues/31161" target="_blank" rel="noopener">Issue #31161</a>.</p>
+            </div>
+            <a class="pr-arrow" href="https://github.com/TheOdinProject/curriculum/pull/31583" target="_blank" rel="noopener" aria-label="Open The Odin Project pull request 31583">↗</a>
+          </article>
+
+          <article class="pr-row" data-topics="security" data-prs="2">
+            <div class="pr-meta">
+              <span class="merged-pill">MERGED ×2</span>
+              <span class="pr-date">OCT 2026</span>
+              <span class="pr-repo">activist-org/activist</span>
+              <span class="pr-num">PRs #2457 &amp; #2464</span>
+            </div>
+            <div class="pr-content">
+              <h3><a href="https://github.com/activist-org/activist/pull/2457" target="_blank" rel="noopener">Upgraded Vue to 3.5.42 for XSS remediation and aligned Vitest coverage</a></h3>
+              <p>Remediated a high-severity Vue XSS advisory (<a class="inline-pr" href="https://github.com/activist-org/activist/pull/2457" target="_blank" rel="noopener">#2457</a>) and aligned <code>coverage-v8</code> with Vitest (<a class="inline-pr" href="https://github.com/activist-org/activist/pull/2464" target="_blank" rel="noopener">#2464</a>); verified with 1,906 unit tests, linting, and type checks.</p>
+            </div>
+            <a class="pr-arrow" href="https://github.com/activist-org/activist/pull/2457" target="_blank" rel="noopener" aria-label="Open Activist pull request 2457">↗</a>
+          </article>
+
+          <article class="pr-row" data-topics="documentation" data-prs="1">
+            <div class="pr-meta">
+              <span class="merged-pill">MERGED</span>
+              <span class="pr-date">OCT 2026</span>
+              <span class="pr-repo">Kinto/kinto</span>
+              <span class="pr-num">PR #3802</span>
+            </div>
+            <div class="pr-content">
+              <h3><a href="https://github.com/Kinto/kinto/pull/3802" target="_blank" rel="noopener">Documented PostgreSQL JSONB index tuning for production deployments</a></h3>
+              <p>Added optional GIN (<code>jsonb_path_ops</code>) partial index and B-tree expression index guidance, consolidated duplicate storage docstrings, and aligned tuning workflows with <code>pg_stat_statements</code> and <code>EXPLAIN</code>.</p>
+            </div>
+            <a class="pr-arrow" href="https://github.com/Kinto/kinto/pull/3802" target="_blank" rel="noopener" aria-label="Open Kinto pull request 3802">↗</a>
+          </article>
+
+          <article class="pr-row" data-topics="documentation" data-prs="1">
+            <div class="pr-meta">
+              <span class="merged-pill">MERGED</span>
+              <span class="pr-date">OCT 2026</span>
+              <span class="pr-repo">Kinto/kinto</span>
+              <span class="pr-num">PR #3803</span>
+            </div>
+            <div class="pr-content">
+              <h3><a href="https://github.com/Kinto/kinto/pull/3803" target="_blank" rel="noopener">Repaired failing Read the Docs builds</a></h3>
+              <p>Diagnosed broken documentation builds in <code>.readthedocs.yaml</code>, restored dependency installation with <code>pip</code>, and verified locally with tests and clean documentation builds.</p>
+            </div>
+            <a class="pr-arrow" href="https://github.com/Kinto/kinto/pull/3803" target="_blank" rel="noopener" aria-label="Open Kinto pull request 3803">↗</a>
+          </article>
+
+          <article class="pr-row" data-topics="documentation security" data-prs="1">
+            <div class="pr-meta">
+              <span class="merged-pill">MERGED</span>
+              <span class="pr-date">OCT 2026</span>
+              <span class="pr-repo">McanKul/offpdf</span>
+              <span class="pr-num">PR #127</span>
+            </div>
+            <div class="pr-content">
+              <h3><a href="https://github.com/McanKul/offpdf/pull/127" target="_blank" rel="noopener">Authored a local AI runtime and model licensing matrix</a></h3>
+              <p>Compared redistribution and attribution terms across 11 local AI runtime and model candidates (including Llama and Gemma terms) using primary license texts, closing <a class="inline-pr" href="https://github.com/McanKul/offpdf/issues/93" target="_blank" rel="noopener">Issue #93</a>.</p>
+            </div>
+            <a class="pr-arrow" href="https://github.com/McanKul/offpdf/pull/127" target="_blank" rel="noopener" aria-label="Open OffPDF pull request 127">↗</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block" id="timeline" aria-labelledby="timeline-title">
+        <div class="section-header" id="about">
+          <div>
+            <p class="eyebrow">05 / TIMELINE &amp; ABOUT</p>
+            <h2 id="timeline-title">Where software meets hardware.</h2>
+          </div>
+          <p class="section-sub">Academic foundation, hands-on engineering stops, and core technical stack.</p>
+        </div>
+
+        <div class="about-timeline-grid">
+          <div class="about-card">
+            <h3>Engineering Profile</h3>
+            <p>I’m a third-year Electronic Engineering student at the Hong Kong University of Science and Technology. My work sits at the intersection of computer networks, C/C++ systems programming, and embedded circuit design.</p>
+            <p>I learn best by building something concrete, testing it under real constraints, and documenting why it works. FoggyTCP and FoggyHTTP gave me that rigor in networked software; building an autonomous robot car and running circuit labs gave me the same discipline in hardware.</p>
+            <p class="about-focus">Open to internships in software engineering, computer networking, embedded systems, and hardware/circuit design.</p>
+
+            <dl class="skills-table">
+              <div>
+                <dt>PROGRAMMING</dt>
+                <dd>C, C++, Python, MATLAB</dd>
+              </div>
+              <div>
+                <dt>NETWORKING</dt>
+                <dd>TCP/IP (Reno), HTTP/1.1, POSIX Sockets, pthreads, NGINX Stream, Linux</dd>
+              </div>
+              <div>
+                <dt>HARDWARE &amp; LAB</dt>
+                <dd>Arduino Nano, L293D, LM7805, 74HC14, LM393, DSO, Function Generator, Multimeter</dd>
+              </div>
+              <div>
+                <dt>TOOLS &amp; LANGS</dt>
+                <dd>Git, GitHub, Vagrant, VirtualBox, Make · Cantonese, English, Mandarin</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="timeline-card" aria-label="Interactive engineering timeline">
+            <div class="timeline-head">
+              <h3>Chronological Milestones</h3>
+              <span>SELECT A STOP</span>
+            </div>
+            <div class="timeline-list">
+              <button class="timeline-stop active" type="button" data-place="hkust" aria-pressed="true">
+                <span class="stop-date">2024–2028</span>
+                <span class="stop-name">HKUST ECE</span>
+              </button>
+              <button class="timeline-stop" type="button" data-place="robot" aria-pressed="false">
+                <span class="stop-date">FALL 2025</span>
+                <span class="stop-name">Robot Car &amp; Circuit Labs</span>
+              </button>
+              <button class="timeline-stop" type="button" data-place="oss_oct" aria-pressed="false">
+                <span class="stop-date">OCT 2026</span>
+                <span class="stop-name">Kinto · OffPDF · Activist</span>
+              </button>
+              <button class="timeline-stop" type="button" data-place="tcp" aria-pressed="false">
+                <span class="stop-date">FALL 2026</span>
+                <span class="stop-name">FoggyTCP &amp; DSP Labs</span>
+              </button>
+              <button class="timeline-stop" type="button" data-place="odin" aria-pressed="false">
+                <span class="stop-date">NOV 2026</span>
+                <span class="stop-name">The Odin Project</span>
+              </button>
+            </div>
+            <div class="timeline-readout" aria-live="polite" aria-atomic="true">
+              <div class="readout-top">
+                <strong id="place-name">HKUST</strong>
+                <span id="place-role">BEng Electronic Engineering · 2024–2028</span>
+              </div>
+              <p id="place-description">Coursework spanning Computer Communication Networks, Signals &amp; Systems, and Analog &amp; Digital Circuit Labs.</p>
+              <a class="readout-link" id="place-link" href="#projects">Explore engineering projects <span aria-hidden="true">↓</span></a>
             </div>
           </div>
         </div>
+      </section>
 
-      </div>
-    </section>
-
-    <section class="research wrap section-pad" id="open-source" aria-labelledby="open-source-title">
-      <div class="section-heading">
-        <p class="eyebrow">02 / OPEN SOURCE</p>
-        <a class="text-link" href="https://github.com/hkwongax" target="_blank" rel="noopener">All GitHub activity <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="research-heading">
-        <h2 id="open-source-title">Careful changes.<br><em>Measurable outcomes.</em></h2>
-        <p>I contribute where documentation, testing, and systems reliability meet. Every pull request below was reviewed and merged upstream.</p>
-      </div>
-      <div class="research-controls">
-        <div class="filters" role="group" aria-label="Filter open-source contributions">
-          <button class="filter active" type="button" data-filter="all" aria-pressed="true">All work</button>
-          <button class="filter" type="button" data-filter="security" aria-pressed="false">Security &amp; Dependencies</button>
-          <button class="filter" type="button" data-filter="documentation" aria-pressed="false">Docs &amp; Systems</button>
-        </div>
-        <span class="research-count" aria-live="polite">6 merged pull requests</span>
-      </div>
-      <div class="project-list">
-        <article class="project-row" data-topics="documentation" data-prs="1">
-          <span class="project-year">2026</span>
-          <div>
-            <p class="project-venue">THE ODIN PROJECT · CURRICULUM · PR #31583</p>
-            <h3><a href="https://github.com/TheOdinProject/curriculum/pull/31583" target="_blank" rel="noopener">Streamlined Professional Networking lesson resources</a></h3>
-            <p>Consolidated the recommended networking guide into the assignment section and removed retired and duplicate links from the Additional resources list, closing <a class="inline-pr" href="https://github.com/TheOdinProject/curriculum/issues/31161" target="_blank" rel="noopener">Issue #31161</a>.</p>
+      <section class="section-block" id="contact" aria-labelledby="contact-title">
+        <div class="contact-card">
+          <div class="contact-main">
+            <p class="eyebrow">06 / CONTACT</p>
+            <h2 id="contact-title">Open to engineering internships.</h2>
+            <p class="contact-note">The clearest way to reach me is by email. Happy to discuss systems projects, embedded hardware, or internship opportunities.</p>
+            <p class="contact-location">Hong Kong · BEng Electronic Engineering · HKUST</p>
           </div>
-          <a class="project-arrow" href="https://github.com/TheOdinProject/curriculum/pull/31583" target="_blank" rel="noopener" aria-label="Open The Odin Project pull request 31583">↗</a>
-        </article>
-        <article class="project-row" data-topics="security" data-prs="2">
-          <span class="project-year">2026</span>
-          <div>
-            <p class="project-venue">ACTIVIST.ORG · DEPENDENCY SECURITY · PRs #2457 &amp; #2464</p>
-            <h3><a href="https://github.com/activist-org/activist/pull/2457" target="_blank" rel="noopener">Upgraded Vue to 3.5.42 for XSS remediation and aligned Vitest coverage</a></h3>
-            <p>Remediated a high-severity Vue XSS advisory (<a class="inline-pr" href="https://github.com/activist-org/activist/pull/2457" target="_blank" rel="noopener">#2457</a>) and aligned <code>coverage-v8</code> with Vitest (<a class="inline-pr" href="https://github.com/activist-org/activist/pull/2464" target="_blank" rel="noopener">#2464</a>); verified with 1,906 unit tests, linting, and type checks.</p>
-          </div>
-          <a class="project-arrow" href="https://github.com/activist-org/activist/pull/2457" target="_blank" rel="noopener" aria-label="Open Activist pull request 2457">↗</a>
-        </article>
-        <article class="project-row" data-topics="documentation" data-prs="1">
-          <span class="project-year">2026</span>
-          <div>
-            <p class="project-venue">KINTO · MOZILLA SERVICES · PR #3802</p>
-            <h3><a href="https://github.com/Kinto/kinto/pull/3802" target="_blank" rel="noopener">Documented PostgreSQL JSONB index tuning for production deployments</a></h3>
-            <p>Added optional GIN (<code>jsonb_path_ops</code>) partial index and B-tree expression index guidance, consolidated duplicate storage docstrings, and aligned tuning workflows with <code>pg_stat_statements</code> and <code>EXPLAIN</code>.</p>
-          </div>
-          <a class="project-arrow" href="https://github.com/Kinto/kinto/pull/3802" target="_blank" rel="noopener" aria-label="Open Kinto pull request 3802">↗</a>
-        </article>
-        <article class="project-row" data-topics="documentation" data-prs="1">
-          <span class="project-year">2026</span>
-          <div>
-            <p class="project-venue">KINTO · MOZILLA SERVICES · PR #3803</p>
-            <h3><a href="https://github.com/Kinto/kinto/pull/3803" target="_blank" rel="noopener">Repaired failing Read the Docs builds</a></h3>
-            <p>Diagnosed broken documentation builds in <code>.readthedocs.yaml</code>, restored dependency installation with <code>pip</code>, and verified locally with tests and clean documentation builds.</p>
-          </div>
-          <a class="project-arrow" href="https://github.com/Kinto/kinto/pull/3803" target="_blank" rel="noopener" aria-label="Open Kinto pull request 3803">↗</a>
-        </article>
-        <article class="project-row" data-topics="documentation security" data-prs="1">
-          <span class="project-year">2026</span>
-          <div>
-            <p class="project-venue">OFFPDF · LOCAL AI RUNTIME · PR #127</p>
-            <h3><a href="https://github.com/McanKul/offpdf/pull/127" target="_blank" rel="noopener">Authored a local AI runtime and model licensing matrix</a></h3>
-            <p>Compared redistribution and attribution terms across 11 local AI runtime and model candidates (including Llama and Gemma terms) using primary license texts, closing <a class="inline-pr" href="https://github.com/McanKul/offpdf/issues/93" target="_blank" rel="noopener">Issue #93</a>.</p>
-          </div>
-          <a class="project-arrow" href="https://github.com/McanKul/offpdf/pull/127" target="_blank" rel="noopener" aria-label="Open OffPDF pull request 127">↗</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="about section-pad" id="about" aria-labelledby="about-title">
-      <div class="wrap about-grid">
-        <div class="about-copy">
-          <p class="eyebrow">03 / ABOUT</p>
-          <h2 id="about-title">I like systems where software meets the physical world.</h2>
-          <p>I’m a third-year Electronic Engineering student at the Hong Kong University of Science and Technology. My work sits at the intersection of computer networks, C/C++ systems programming, and embedded circuit design.</p>
-          <p>I learn best by building something concrete, testing it under real constraints, and documenting why it works. FoggyTCP and FoggyHTTP gave me that rigor in networked software; building an autonomous robot car and running circuit labs gave me the same discipline in hardware.</p>
-          <p class="about-note">Open to internships in software engineering, computer networking, embedded systems, and hardware/circuit design.</p>
-          <div class="profile-links">
-            <a href="mailto:whokkan@gmail.com">Email <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/hkwongax" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-            <a href="Wong_Hok_Kan_CV_Software_Networking.pdf?v=20261203" target="_blank" rel="noopener">CV — Software &amp; Networking <span aria-hidden="true">↗</span></a>
-            <a href="Wong_Hok_Kan_CV_Hardware_Embedded.pdf?v=20261203" target="_blank" rel="noopener">CV — Hardware &amp; Embedded <span aria-hidden="true">↗</span></a>
+          <div class="contact-actions">
+            <div class="contact-email-row">
+              <a class="email-link" href="mailto:whokkan@gmail.com">whokkan@gmail.com <span aria-hidden="true">↗</span></a>
+              <button class="copy-email" type="button" data-email="whokkan@gmail.com" aria-label="Copy email address whokkan@gmail.com">
+                <span class="copy-email-label">Copy email</span>
+              </button>
+              <span class="sr-only" id="copy-email-status" role="status" aria-live="polite"></span>
+            </div>
+            <div class="contact-links">
+              <a href="https://github.com/hkwongax" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+              <a href="Wong_Hok_Kan_CV_Software_Networking.pdf?v=20261203" target="_blank" rel="noopener">CV — Software &amp; Networking <span aria-hidden="true">↗</span></a>
+              <a href="Wong_Hok_Kan_CV_Hardware_Embedded.pdf?v=20261203" target="_blank" rel="noopener">CV — Hardware &amp; Embedded <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="contact section-pad" id="contact" aria-labelledby="contact-title">
-      <div class="wrap contact-grid">
-        <div>
-          <p class="eyebrow">04 / CONTACT</p>
-          <h2 id="contact-title">Open to<br><em>new opportunities.</em></h2>
+      <footer class="site-footer">
+        <span>WONG HOK KAN · <span lang="zh-Hant">黃學勤</span></span>
+        <div class="footer-right">
+          <a href="#top">Back to top ↑</a>
+          <small>© 2026 Wong Hok Kan</small>
         </div>
-        <div class="contact-copy">
-          <p>The clearest way to reach me is by email. I’m happy to discuss technical projects, internships, or engineering opportunities.</p>
-          <div class="contact-email-row">
-            <a class="email-link" href="mailto:whokkan@gmail.com">whokkan@gmail.com <span aria-hidden="true">↗</span></a>
-            <button class="copy-email" type="button" data-email="whokkan@gmail.com" aria-label="Copy email address whokkan@gmail.com">
-              <span class="copy-email-label">Copy email</span>
-            </button>
-            <span class="sr-only" id="copy-email-status" role="status" aria-live="polite"></span>
-          </div>
-          <p class="contact-location">Hong Kong<br>BEng Electronic Engineering · HKUST</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer wrap">
-    <div>
-      <a href="#top">Back to top ↑</a>
-      <a href="https://github.com/hkwongax" target="_blank" rel="noopener">GitHub</a>
-      <a href="Wong_Hok_Kan_CV_Software_Networking.pdf?v=20261203" target="_blank" rel="noopener">CV (SWE)</a>
-      <a href="Wong_Hok_Kan_CV_Hardware_Embedded.pdf?v=20261203" target="_blank" rel="noopener">CV (Hardware)</a>
-    </div>
-    <small>© 2026 Wong Hok Kan</small>
-  </footer>
+      </footer>
+    </main>
+  </div>
 </body>
 </html>

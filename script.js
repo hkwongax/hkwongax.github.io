@@ -1,33 +1,39 @@
 const topics = {
   network: {
+    focus: 'User-Space TCP Reno & HTTP/1.1 Streaming',
+    stack: 'C / C++, POSIX Sockets, pthreads, NGINX Stream, Vagrant',
+    highlight: '64-slot receive reassembly, fast recovery, chunked streaming',
+    verification: 'Isolated Vagrant/VirtualBox loss & reordering testbed',
     description: 'Built a multi-threaded user-space TCP Reno transport over UDP and an HTTP/1.1 streaming server in C/C++ — with NGINX stream routing and Vagrant testing.',
-    label: 'Explore FoggyTCP',
-    href: '#work'
-  },
-  code: {
-    description: 'Writing C, C++, Python, and MATLAB across POSIX sockets, pthreads, embedded Arduino state machines, and DSP filter design.',
-    label: 'Explore C/C++ work',
-    href: '#work'
-  },
-  linux: {
-    description: 'Configured an NGINX stream UDP reverse proxy and reproducible Vagrant/VirtualBox Linux testbeds to verify packet loss, reordering, and throughput.',
-    label: 'See how I test',
+    label: 'Jump to FoggyTCP',
     href: '#work'
   },
   hardware: {
+    focus: 'Autonomous Line-Tracking Robot Car',
+    stack: 'Arduino Nano, C/C++, L293D, 74HC14, LM7805, LM393 IR',
+    highlight: 'Dual-rail 12V/5V breadboard power & differential PWM control',
+    verification: 'Completed 17/17 track maneuvers in ~20s on the first take',
     description: 'Wired a 3S Li-Po / LM7805 dual-rail power bus, L293D + 74HC14 H-bridge driver, and LM393 IR sensors on an Arduino Nano — cleared all 17 tasks in ~20s on the first take.',
-    label: 'Explore robot car',
+    label: 'Jump to Robot Car',
     href: '#hardware-work'
   },
-  open: {
-    description: '6 merged pull requests across The Odin Project, Activist.org, Kinto (Mozilla Services), and OffPDF covering security, PostgreSQL indexing, AI licensing, and curriculum docs.',
-    label: 'Explore open source',
-    href: '#open-source'
+  labs: {
+    focus: 'Signal Processing & Bench Circuit Labs',
+    stack: 'MATLAB, Butterworth IIR, FFT, DSO, Function Generator, Multimeter',
+    highlight: '132.3 kHz DSB-SC demodulation & 1N4734/LM7805/PN2222A tests',
+    verification: '-53 to -122 dB stopband attenuation & live DSO waveform checks',
+    description: 'Designed multi-order Butterworth IIR filters and DSB-SC demodulators in MATLAB, and characterized diode, Zener, regulator, and BJT circuits on the lab bench.',
+    label: 'Jump to Lab Work',
+    href: '#labs'
   },
-  tcp: {
-    description: 'Implemented TCP Reno (slow start, congestion avoidance, 3-dup-ACK fast recovery), 64-slot receive reassembly, HTTP/1.1 keep-alive, and chunked streaming.',
-    label: 'Explore FoggyTCP',
-    href: '#work'
+  open: {
+    focus: 'Upstream Open-Source Engineering',
+    stack: 'Vue 3, Vitest, PostgreSQL, Read the Docs, Markdown',
+    highlight: 'XSS remediation, JSONB index tuning, CI repair & licensing matrix',
+    verification: '6 merged pull requests reviewed and accepted upstream',
+    description: '6 merged pull requests across The Odin Project, Activist.org, Kinto (Mozilla Services), and OffPDF covering security, PostgreSQL indexing, AI licensing, and curriculum docs.',
+    label: 'Jump to Open Source',
+    href: '#open-source'
   }
 };
 
@@ -35,37 +41,36 @@ const places = {
   hkust: {
     name: 'HKUST',
     role: 'BEng Electronic Engineering · 2024–2028',
-    description: 'Coursework spanning Computer Networks, Signals & Systems, and analog/digital circuit labs.',
-    href: '#about'
+    description: 'Coursework spanning Computer Communication Networks, Signals & Systems, and Analog & Digital Circuit Labs.',
+    label: 'Explore engineering projects',
+    href: '#projects'
   },
   robot: {
-    name: 'Robot Car',
-    role: 'Hardware & Embedded Project · Fall 2025',
-    description: 'Built dual-rail 3S Li-Po / LM7805 power, L293D + 74HC14 motor drive, and LM393 IR sensing on Arduino Nano; cleared all 17 tasks in ~20s in one take.',
+    name: 'Robot Car & Circuit Labs',
+    role: 'Hardware & Bench Labs · Fall 2025',
+    description: 'Built dual-rail 3S Li-Po / LM7805 power, L293D + 74HC14 motor drive, and LM393 IR sensing on Arduino Nano (17/17 tasks in ~20s), plus DSO/multimeter characterization of diodes, Zener, and BJTs.',
+    label: 'Jump to Robot Car',
     href: '#hardware-work'
   },
+  oss_oct: {
+    name: 'Kinto · OffPDF · Activist.org',
+    role: 'Open-Source Contributor · Oct 2026',
+    description: 'Merged 5 upstream PRs covering Vue XSS remediation (#2457), Vitest coverage alignment (#2464), PostgreSQL JSONB tuning (#3802), Read the Docs CI repair (#3803), and AI licensing (#127).',
+    label: 'View merged PRs',
+    href: '#open-source'
+  },
   tcp: {
-    name: 'FoggyTCP & FoggyHTTP',
-    role: 'Systems & Networking Project · Fall 2026',
-    description: 'Built a multi-threaded user-space TCP Reno stack over UDP, an ~1,300-LOC HTTP/1.1 streaming server, and NGINX stream UDP routing in C/C++.',
+    name: 'FoggyTCP & DSP Labs',
+    role: 'Systems & Signal Labs · Fall 2026',
+    description: 'Built a multi-threaded user-space TCP Reno stack over UDP, an ~1,300-LOC HTTP/1.1 streaming server, and NGINX stream UDP routing in C/C++, alongside MATLAB Butterworth IIR & DSB-SC labs.',
+    label: 'Jump to FoggyTCP',
     href: '#work'
   },
-  kinto: {
-    name: 'Kinto',
-    role: 'Open-source contributor · 2026',
-    description: 'Repaired failing Read the Docs builds (#3803) and documented PostgreSQL GIN/B-tree index tuning (#3802) for Mozilla’s storage service.',
-    href: '#open-source'
-  },
-  offpdf: {
-    name: 'OffPDF',
-    role: 'Open-source contributor · 2026',
-    description: 'Authored a local AI runtime and model licensing matrix across 11 candidates using primary license texts (#127).',
-    href: '#open-source'
-  },
-  activist: {
-    name: 'Activist.org',
-    role: 'Open-source contributor · 2026',
-    description: 'Upgraded Vue to 3.5.42 for XSS remediation (#2457) and aligned Vitest coverage-v8 (#2464), verified with 1,906 unit tests.',
+  odin: {
+    name: 'The Odin Project',
+    role: 'Open-Source Contributor · Nov 2026',
+    description: 'Consolidated Professional Networking lesson resources and removed retired and duplicate links (#31583), closing Issue #31161.',
+    label: 'View PR #31583',
     href: '#open-source'
   }
 };
@@ -73,109 +78,99 @@ const places = {
 const menuButton = document.querySelector('.menu-toggle');
 const menuLabel = document.querySelector('.menu-toggle-label');
 const menuIcon = document.querySelector('.menu-toggle-icon');
-const nav = document.querySelector('#site-nav');
-const cvMenu = document.querySelector('.nav-cv-menu');
-const cvButton = document.querySelector('.nav-cv');
-const cvDropdown = document.querySelector('#cv-dropdown');
-
-const setCvOpen = (open) => {
-  if (!cvButton || !cvDropdown) return;
-  cvButton.setAttribute('aria-expanded', String(open));
-  cvDropdown.hidden = !open;
-};
+const mobileNav = document.querySelector('#mobile-nav');
 
 const setMenuOpen = (open) => {
-  if (!nav || !menuButton) return;
-  nav.classList.toggle('open', open);
+  if (!menuButton || !mobileNav) return;
+  mobileNav.hidden = !open;
   menuButton.setAttribute('aria-expanded', String(open));
   if (menuLabel) menuLabel.textContent = open ? 'Close' : 'Menu';
   if (menuIcon) menuIcon.textContent = open ? '×' : '+';
-  if (!open) setCvOpen(false);
 };
 
 menuButton?.addEventListener('click', () => {
-  const open = !nav.classList.contains('open');
-  setMenuOpen(open);
+  setMenuOpen(mobileNav?.hidden !== false);
 });
 
-cvButton?.addEventListener('click', (event) => {
-  event.stopPropagation();
-  const open = cvButton.getAttribute('aria-expanded') !== 'true';
-  setCvOpen(open);
-});
-
-document.addEventListener('click', (event) => {
-  if (cvMenu && !cvMenu.contains(event.target)) {
-    setCvOpen(false);
-  }
+mobileNav?.addEventListener('click', (event) => {
+  if (event.target.closest('a')) setMenuOpen(false);
 });
 
 document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape') return;
-  const cvOpen = cvButton?.getAttribute('aria-expanded') === 'true';
-  if (cvOpen) {
-    const focusInsideDropdown = cvDropdown?.contains(document.activeElement);
-    setCvOpen(false);
-    if (focusInsideDropdown) cvButton?.focus();
-    return;
-  }
-  if (nav?.classList.contains('open')) {
+  if (event.key === 'Escape' && mobileNav && !mobileNav.hidden) {
     setMenuOpen(false);
     menuButton?.focus();
   }
 });
 
-nav?.addEventListener('click', (event) => {
-  if (event.target.closest('a')) {
-    setMenuOpen(false);
-    setCvOpen(false);
-  }
-});
-
-const topicButtons = [...document.querySelectorAll('.floating-word')];
+const specTabs = [...document.querySelectorAll('.spec-tab')];
+const specFocus = document.querySelector('#spec-focus');
+const specStack = document.querySelector('#spec-stack');
+const specHighlight = document.querySelector('#spec-highlight');
+const specVerification = document.querySelector('#spec-verification');
 const topicDescription = document.querySelector('#topic-description');
 const topicLink = document.querySelector('#topic-link');
 
-topicButtons.forEach((button) => {
-  button.addEventListener('click', () => {
-    const topic = topics[button.dataset.topic];
-    if (!topic) return;
-    topicButtons.forEach((item) => {
-      const active = item === button;
-      item.classList.toggle('active', active);
-      item.setAttribute('aria-pressed', String(active));
-    });
-    topicDescription.textContent = topic.description;
+const selectTopicTab = (tab) => {
+  const topic = topics[tab.dataset.topic];
+  if (!topic) return;
+  specTabs.forEach((item) => {
+    const active = item === tab;
+    item.classList.toggle('active', active);
+    item.setAttribute('aria-selected', String(active));
+  });
+  if (specFocus) specFocus.textContent = topic.focus;
+  if (specStack) specStack.textContent = topic.stack;
+  if (specHighlight) specHighlight.textContent = topic.highlight;
+  if (specVerification) specVerification.textContent = topic.verification;
+  if (topicDescription) topicDescription.textContent = topic.description;
+  if (topicLink) {
     topicLink.innerHTML = `${topic.label} <span aria-hidden="true">↓</span>`;
     topicLink.href = topic.href;
+  }
+};
+
+specTabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => selectTopicTab(tab));
+  tab.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+    event.preventDefault();
+    const nextIndex = event.key === 'ArrowRight'
+      ? (index + 1) % specTabs.length
+      : (index - 1 + specTabs.length) % specTabs.length;
+    specTabs[nextIndex].focus();
+    selectTopicTab(specTabs[nextIndex]);
   });
 });
 
-const placeButtons = [...document.querySelectorAll('.affiliation')];
+const stopButtons = [...document.querySelectorAll('.timeline-stop')];
 const placeName = document.querySelector('#place-name');
 const placeRole = document.querySelector('#place-role');
 const placeDescription = document.querySelector('#place-description');
-const placeLink = document.querySelector('.journey-detail a');
+const placeLink = document.querySelector('#place-link');
 
-placeButtons.forEach((button) => {
+stopButtons.forEach((button) => {
   button.addEventListener('click', () => {
     const place = places[button.dataset.place];
     if (!place) return;
-    placeButtons.forEach((item) => {
+    stopButtons.forEach((item) => {
       const active = item === button;
       item.classList.toggle('active', active);
       item.setAttribute('aria-pressed', String(active));
     });
-    placeName.textContent = place.name;
-    placeRole.textContent = place.role;
-    placeDescription.textContent = place.description;
-    placeLink.href = place.href;
+    if (placeName) placeName.textContent = place.name;
+    if (placeRole) placeRole.textContent = place.role;
+    if (placeDescription) placeDescription.textContent = place.description;
+    if (placeLink) {
+      placeLink.innerHTML = `${place.label} <span aria-hidden="true">↓</span>`;
+      placeLink.href = place.href;
+    }
   });
 });
 
 const filterButtons = [...document.querySelectorAll('.filter')];
-const projectRows = [...document.querySelectorAll('.project-row')];
-const researchCount = document.querySelector('.research-count');
+const prRows = [...document.querySelectorAll('.pr-row')];
+const prCount = document.querySelector('.pr-count');
 
 filterButtons.forEach((button) => {
   button.addEventListener('click', () => {
@@ -186,23 +181,15 @@ filterButtons.forEach((button) => {
       item.classList.toggle('active', active);
       item.setAttribute('aria-pressed', String(active));
     });
-    projectRows.forEach((row) => {
+    prRows.forEach((row) => {
       const show = filter === 'all' || row.dataset.topics.split(' ').includes(filter);
       row.hidden = !show;
       if (show) visiblePrs += Number(row.dataset.prs || 1);
     });
-    researchCount.textContent = `${visiblePrs} merged pull request${visiblePrs === 1 ? '' : 's'}`;
+    if (prCount) {
+      prCount.textContent = `${visiblePrs} merged pull request${visiblePrs === 1 ? '' : 's'}`;
+    }
   });
-});
-
-const motionButton = document.querySelector('.motion-toggle');
-const motionLabel = document.querySelector('.motion-label');
-
-motionButton?.addEventListener('click', () => {
-  const paused = document.body.classList.toggle('motion-paused');
-  motionButton.setAttribute('aria-pressed', String(!paused));
-  motionButton.setAttribute('aria-label', paused ? 'Resume background ideas' : 'Pause background ideas');
-  motionLabel.textContent = paused ? 'Motion off' : 'Motion on';
 });
 
 const copyEmailButton = document.querySelector('.copy-email');
@@ -252,3 +239,28 @@ copyEmailButton?.addEventListener('click', async () => {
     if (copyEmailLabel) copyEmailLabel.textContent = 'Copy email';
   }, 2000);
 });
+
+const sideNavLinks = [...document.querySelectorAll('.side-nav a')];
+const trackedSections = sideNavLinks
+  .map((link) => document.querySelector(link.getAttribute('href')))
+  .filter(Boolean);
+
+if ('IntersectionObserver' in window && trackedSections.length > 0) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const targetHref = `#${entry.target.id}`;
+        sideNavLinks.forEach((link) => {
+          if (link.getAttribute('href') === targetHref) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      });
+    },
+    { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
+  );
+  trackedSections.forEach((section) => observer.observe(section));
+}
